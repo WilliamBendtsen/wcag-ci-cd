@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample page</title>
+    <style>
+      body {
+        font: 1.1rem/1.6 system-ui;
+        color: #111;
+        background: #fff;
+      }
+      main {
+        max-width: 40rem;
+        margin: 3rem auto;
+        padding: 1rem;
+      }
+      input,
+      button {
+        font: inherit;
+      }
+      dialog {
+        color: #111;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Sign up/Log in</h1>
+      <form>
+        <p>
+          E-mail<br />
+          <input id="email" type="email" autocomplete="email" />
+        </p>
+        <button id="popup" type="button">Log in</button>
+        <button type="submit">Sign up</button>
+      </form>
+      <dialog aria-labelledby="popup-title">
+        <h2 id="popup-title">Error</h2>
+        <p>User not registered</p>
+        <button id="close-popup" type="button">OK</button>
+      </dialog>
+    </main>
+    <script>
+      const dialog = document.querySelector("dialog");
+      document.querySelector("#popup").addEventListener("click", () => {
+        dialog.showModal();
+      });
+      document.querySelector("#close-popup").addEventListener("click", () => {
+        dialog.close();
+      });
+      document.querySelector("form").addEventListener("submit", (event) => {
+        event.preventDefault();
+      });
+    </script>
+  </body>
+</html>

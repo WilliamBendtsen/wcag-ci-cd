@@ -1,0 +1,29 @@
+baseUrl: http://127.0.0.1:4173
+
+timeoutMs: 10000
+
+tags:
+  - wcag2a
+  - wcag2aa
+  - wcag21a
+  - wcag21aa
+  - wcag22a
+  - wcag22aa
+
+failOn:
+  - minor
+  - moderate
+  - serious
+  - critical
+
+targets:
+  - id: start
+    path: /
+    readySelector: main h1
+
+  - id: help-open
+    path: /
+    steps:
+      - action: click
+        selector: "#popup"
+    readySelector: "dialog[open]"

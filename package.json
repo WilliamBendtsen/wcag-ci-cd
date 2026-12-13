@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "demo": "node demo/server.js",
-    "scan": "node src/cli.js"
+    "scan": "node src/cli.js",
+    "test": "node --test"
   },
   "dependencies": {
     "axe-core": "4.14.1",

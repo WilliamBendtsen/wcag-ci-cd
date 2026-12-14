@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New print order</title>
+    <style>
+      body {
+        font: 1.1rem/1.6 system-ui;
+        color: #111;
+        background: #fff;
+      }
+      main {
+        max-width: 40rem;
+        margin: 3rem auto;
+        padding: 1rem;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+      }
+      .error {
+        color: #f88;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>New print order</h1>
+
+      <form>
+        <p>
+          <input id="file" type="file" accept=".pdf" />
+        </p>
+        <p id="file-error" class="error" hidden>Choose a PDF first.</p>
+        <p>
+          <input id="copies" type="number" min="1" placeholder="Copies" />
+        </p>
+        <p>
+          <label for="paper">Paper</label>
+          <select id="paper">
+            <option>A4</option>
+            <option>A3</option>
+            <option>Letter</option>
+          </select>
+        </p>
+        <p>
+          <label><input id="color" type="checkbox" /> Print in color</label>
+        </p>
+        <p>
+          <button id="order" type="submit">Order</button>
+        </p>
+      </form>
+    </main>
+    <script>
+      document.querySelector("form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.querySelector("#file-error").hidden =
+          document.querySelector("#file").files.length > 0;
+      });
+    </script>
+  </body>
+</html>

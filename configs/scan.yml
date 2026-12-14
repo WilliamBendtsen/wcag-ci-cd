@@ -26,4 +26,12 @@ targets:
     steps:
       - action: click
         selector: "#popup"
+
     readySelector: "dialog[open]"
+
+  - id: web-app-error
+    path: /web-app
+    steps:
+      - action: click
+        selector: "#order"
+    readySelector: "#file-error"

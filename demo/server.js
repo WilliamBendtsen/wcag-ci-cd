@@ -1,17 +1,24 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 
+const routes = {
+  "/": "./basic-demo.html",
+  "/web-app": "./web-app-demo.html",
+};
+
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, "http://localhost").pathname;
 
-  if (pathname !== "/" && pathname !== "/index.html") {
+  const file = routes[pathname];
+
+  if (!file) {
     response.writeHead(404);
     response.end("This page does not exist");
     return;
   }
 
   try {
-    const html = await readFile(new URL("./index.html", import.meta.url));
+    const html = await readFile(new URL(file, import.meta.url));
     response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
     response.end(html);
   } catch (error) {

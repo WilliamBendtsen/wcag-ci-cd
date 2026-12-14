@@ -41,15 +41,14 @@ export async function scan(config) {
     for (const target of config.targets) {
       const record = { id: target.id, url: null, status: "error" };
       result.targets.push(record);
-      let context;
+      let page;
 
       try {
         const url = new URL(target.path, config.baseUrl).href;
         record.url = url;
-        context = await browser.newContext({
+        page = await browser.newPage({
           viewport: { width: 1280, height: 900 },
         });
-        const page = await context.newPage();
         page.setDefaultTimeout(config.timeoutMs);
 
         const response = await page.goto(url, { waitUntil: "load" });
@@ -86,7 +85,7 @@ export async function scan(config) {
       } catch (error) {
         result.errors.push({ targetId: target.id, message: error.message });
       } finally {
-        if (context) await context.close();
+        if (page) await page.close();
       }
     }
   } catch (error) {

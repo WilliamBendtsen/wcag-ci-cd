@@ -3,10 +3,18 @@ export function summarize(findings, incomplete, errors, failOn) {
     return finding.impact === "unknown" || failOn.includes(finding.impact);
   }).length;
 
-  const exitCode = errors.length > 0 ? 2 : blocking > 0 ? 1 : 0;
+  let exitCode = 0;
+  let status = "passed";
+  if (errors.length > 0) {
+    exitCode = 2;
+    status = "error";
+  } else if (blocking > 0) {
+    exitCode = 1;
+    status = "failed";
+  }
 
   return {
-    status: exitCode === 2 ? "error" : exitCode === 1 ? "failed" : "passed",
+    status,
     exitCode,
     findings: findings.length,
     blocking,

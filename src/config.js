@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { parseDocument } from "yaml";
+import { parse } from "yaml";
 
 export const IMPACTS = ["minor", "moderate", "serious", "critical"];
 const TAGS = [
@@ -116,8 +116,6 @@ export function validateConfig(raw) {
     requireValue(
       isText(target.path) &&
         target.path.startsWith("/") &&
-        !target.path.startsWith("//") &&
-        !target.path.includes("\\") &&
         new URL(target.path, base).origin === base.origin,
       `Target ${target.id}: path must be a path from the same origin, e.g. /contact.`,
     );
@@ -153,10 +151,11 @@ export function validateConfig(raw) {
 
 export async function loadConfig(filePath) {
   const text = await readFile(filePath, "utf8");
-  const document = parseDocument(text);
-  if (document.errors.length > 0) {
-    throw new Error(`YAML could not be read: ${document.errors[0].message}`);
+  let raw;
+  try {
+    raw = parse(text);
+  } catch (error) {
+    throw new Error(`YAML could not be read: ${error.message}`);
   }
-  const raw = document.toJS({ maxAliasCount: 50 });
   return validateConfig(raw);
 }

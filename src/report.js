@@ -20,7 +20,7 @@ function findingList(findings) {
       <h3>${escapeHtml(finding.title)}</h3>
       <p>Target: ${escapeHtml(finding.targetId)}.
          Rule: ${escapeHtml(finding.ruleId)}.
-         Severity: ${escapeHtml(finding.impact)}.</p>
+         Severity: ${escapeHtml(finding.impact)}${finding.warnOnly ? " (warning only)" : ""}.</p>
       <p>Selector: <code>${escapeHtml(JSON.stringify(finding.selectors))}</code></p>
       <pre>${escapeHtml(finding.html)}</pre>
       <pre>${escapeHtml(finding.explanation)}</pre>

@@ -106,7 +106,13 @@ export function validateConfig(raw) {
 
   const ids = new Set();
   for (const target of config.targets) {
-    checkObject(target, "Target", ["id", "path", "readySelector", "steps"]);
+    checkObject(target, "Target", [
+      "id",
+      "path",
+      "readySelector",
+      "steps",
+      "warnOnly",
+    ]);
     requireValue(isText(target.id), "Every target needs an id.");
     requireValue(
       !ids.has(target.id),
@@ -122,6 +128,10 @@ export function validateConfig(raw) {
     requireValue(
       isText(target.readySelector),
       `Target ${target.id} missing readySelector.`,
+    );
+    requireValue(
+      target.warnOnly === undefined || typeof target.warnOnly === "boolean",
+      `Target ${target.id}: warnOnly must be true or false.`,
     );
     requireValue(
       target.steps === undefined || Array.isArray(target.steps),

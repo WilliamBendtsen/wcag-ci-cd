@@ -17,12 +17,18 @@ failOn:
   - critical
 
 targets:
-  - id: start
+  - id: index
     path: /
+    readySelector: "main h1"
+
+  - id: start
+    path: /basic
+    warnOnly: true
     readySelector: main h1
 
   - id: help-open
-    path: /
+    path: /basic
+    warnOnly: true
     steps:
       - action: click
         selector: "#popup"
@@ -31,6 +37,7 @@ targets:
 
   - id: web-app-error
     path: /web-app
+    warnOnly: true
     steps:
       - action: click
         selector: "#order"

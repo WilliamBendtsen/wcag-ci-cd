@@ -33,3 +33,11 @@ test("Exit 0 - Manual review items are shown but don't block in our policy", () 
 test("Exit 1 - A finding with unknown severity blocks", () => {
   assert.equal(summarize([{ impact: "unknown" }], [], [], []).exitCode, 1);
 });
+
+test("Exit 0 - A finding on a warnOnly target does not block", () => {
+  const findings = [{ impact: "critical", warnOnly: true }];
+  const summary = summarize(findings, [], [], ["critical"]);
+  assert.equal(summary.exitCode, 0);
+  assert.equal(summary.findings, 1);
+  assert.equal(summary.blocking, 0);
+});

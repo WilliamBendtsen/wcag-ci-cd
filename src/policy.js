@@ -1,5 +1,6 @@
 export function summarize(findings, incomplete, errors, failOn) {
   const blocking = findings.filter((finding) => {
+    if (finding.warnOnly) return false;
     return finding.impact === "unknown" || failOn.includes(finding.impact);
   }).length;
 

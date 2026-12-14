@@ -1,10 +1,11 @@
 import { chromium } from "playwright";
 import axe from "axe-core";
 
-function normalize(rules, targetId) {
+function normalize(rules, targetId, warnOnly) {
   return rules.flatMap((rule) => {
     return rule.nodes.map((node) => ({
       targetId,
+      warnOnly,
       ruleId: rule.id,
       impact: node.impact ?? rule.impact ?? "unknown",
       title: rule.help,
@@ -79,8 +80,8 @@ export async function scan(config) {
           });
         }, config.tags);
 
-        result.findings.push(...normalize(raw.violations, target.id));
-        result.incomplete.push(...normalize(raw.incomplete, target.id));
+        result.findings.push(...normalize(raw.violations, target.id, target.warnOnly === true));
+        result.incomplete.push(...normalize(raw.incomplete, target.id, target.warnOnly === true));
         record.status = "completed";
       } catch (error) {
         result.errors.push({ targetId: target.id, message: error.message });

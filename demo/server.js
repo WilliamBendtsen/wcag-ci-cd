@@ -2,7 +2,8 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 
 const routes = {
-  "/": "./basic-demo.html",
+  "/": "./index.html",
+  "/basic": "./basic-demo.html",
   "/web-app": "./web-app-demo.html",
 };
 

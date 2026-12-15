@@ -42,3 +42,23 @@ targets:
       - action: click
         selector: "#order"
     readySelector: "#file-error"
+
+  - id: contact
+    path: /contact
+    readySelector: "main h1"
+
+  - id: contact-sent
+    path: /contact
+    steps:
+      - action: fill
+        selector: "#name"
+        value: Jane Doe
+      - action: fill
+        selector: "#email"
+        value: jane@example.com
+      - action: fill
+        selector: "#message"
+        value: Hello
+      - action: click
+        selector: "#send"
+    readySelector: "#status"

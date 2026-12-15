@@ -5,6 +5,7 @@ const routes = {
   "/": "./index.html",
   "/basic": "./basic-demo.html",
   "/web-app": "./web-app-demo.html",
+  "/admin": "./admin-demo.html",
 };
 
 const server = createServer(async (request, response) => {

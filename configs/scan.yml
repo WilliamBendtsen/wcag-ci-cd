@@ -42,3 +42,7 @@ targets:
       - action: click
         selector: "#order"
     readySelector: "#file-error"
+
+  - id: admin
+    path: /admin
+    readySelector: "main h1"

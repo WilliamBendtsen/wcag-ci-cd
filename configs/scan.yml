@@ -40,3 +40,7 @@ targets:
       - action: click
         selector: "#order"
     readySelector: "#file-error"
+
+  - id: newsletter
+    path: /newsletter
+    readySelector: "main h1"

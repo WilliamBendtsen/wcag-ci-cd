@@ -10,7 +10,13 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-function findingList(findings) {
+function severityLabel(finding, failOn) {
+  if (finding.warnOnly) return " (warning only)";
+  if (!failOn || finding.impact === "unknown") return "";
+  return failOn.includes(finding.impact) ? "" : " (does not block)";
+}
+
+function findingList(findings, failOn = null) {
   if (findings.length === 0) return "<p>No items in this category.</p>";
 
   return `<ol>${findings
@@ -20,7 +26,7 @@ function findingList(findings) {
       <h3>${escapeHtml(finding.title)}</h3>
       <p>Target: ${escapeHtml(finding.targetId)}.
          Rule: ${escapeHtml(finding.ruleId)}.
-         Severity: ${escapeHtml(finding.impact)}${finding.warnOnly ? " (warning only)" : ""}.</p>
+         Severity: ${escapeHtml(finding.impact)}${severityLabel(finding, failOn)}.</p>
       <p>Selector: <code>${escapeHtml(JSON.stringify(finding.selectors))}</code></p>
       <pre>${escapeHtml(finding.html)}</pre>
       <pre>${escapeHtml(finding.explanation)}</pre>
@@ -30,7 +36,7 @@ function findingList(findings) {
     .join("")}</ol>`;
 }
 
-export async function writeReports(result, outputDir) {
+export async function writeReports(result, outputDir, failOn = []) {
   await mkdir(outputDir, { recursive: true });
   await writeFile(
     join(outputDir, "results.json"),
@@ -68,7 +74,7 @@ export async function writeReports(result, outputDir) {
     )
     .join("")}</ul>
   <h2>Findings</h2>
-  ${findingList(result.findings)}
+  ${findingList(result.findings, failOn)}
   <h2>For manual review</h2>
   ${findingList(result.incomplete)}
   <h2>Technical errors</h2>

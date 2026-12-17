@@ -3,7 +3,7 @@ name: Accessibility
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["demo/**", "configs/**"]
+    paths: ["demo/**", "configs/**", "README.md"]
 
 jobs:
   scan:

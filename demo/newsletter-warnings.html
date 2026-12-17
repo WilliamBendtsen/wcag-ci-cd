@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no"
+    />
+    <title>Newsletter archive</title>
+    <style>
+      body {
+        font: 1.1rem/1.6 system-ui;
+        color: #111;
+        background: #fff;
+      }
+      main {
+        max-width: 40rem;
+        margin: 3rem auto;
+        padding: 1rem;
+      }
+      label {
+        display: block;
+        font-weight: bold;
+      }
+      input,
+      button {
+        font: inherit;
+      }
+      input {
+        padding: 0.5rem;
+        border: 1px solid #555;
+      }
+      button {
+        padding: 0.5rem 1rem;
+        color: #fff;
+        background: #0645ad;
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Newsletter archive</h1>
+      <p>Get news about printing once a month.</p>
+
+      <form>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" />
+        <button id="subscribe" type="submit">Subscribe</button>
+      </form>
+
+      <h2>Earlier issues</h2>
+      <div role="directory">
+        <p>November: New paper types</p>
+        <p>October: Faster color printing</p>
+      </div>
+    </main>
+    <script>
+      document.querySelector("form").addEventListener("submit", (event) => {
+        event.preventDefault();
+      });
+    </script>
+  </body>
+</html>

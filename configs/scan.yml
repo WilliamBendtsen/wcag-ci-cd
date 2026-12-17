@@ -45,6 +45,10 @@ targets:
     path: /campaign
     readySelector: "main h1"
 
+  - id: newsletter-warnings
+    path: /newsletter-warnings
+    readySelector: "main h1"
+
 exceptions:
   - rule: color-contrast
     target: campaign

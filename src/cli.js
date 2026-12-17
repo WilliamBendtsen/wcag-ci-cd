@@ -7,6 +7,7 @@ import { writeReports } from "./report.js";
 
 let outputDir = resolve("reports");
 let result;
+let failOn = [];
 
 try {
   const { values } = parseArgs({
@@ -28,6 +29,7 @@ try {
     console.log(
       `Investigating ${config.targets.length} targets on ${config.baseUrl}`,
     );
+    failOn = config.failOn;
     result = await scan(config);
     result.summary = summarize(
       result.findings,
@@ -50,7 +52,7 @@ try {
 
 if (result) {
   try {
-    await writeReports(result, outputDir);
+    await writeReports(result, outputDir, failOn);
     console.log(`Status: ${result.summary.status}`);
     console.log(`Findings that block: ${result.summary.blocking}`);
     console.log(`For manual review: ${result.summary.manualReview}`);

@@ -22,6 +22,7 @@ function findingList(findings) {
          Rule: ${escapeHtml(finding.ruleId)}.
          Severity: ${escapeHtml(finding.impact)}${finding.warnOnly ? " (warning only)" : ""}.</p>
       <p>Selector: <code>${escapeHtml(JSON.stringify(finding.selectors))}</code></p>
+      ${finding.exception ? `<p>Exception, does not block: ${escapeHtml(finding.exception)}</p>` : ""}
       <pre>${escapeHtml(finding.html)}</pre>
       <pre>${escapeHtml(finding.explanation)}</pre>
       <p> The rule's documentation: ${escapeHtml(finding.helpUrl)}</p>

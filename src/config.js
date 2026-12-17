@@ -39,6 +39,7 @@ export function validateConfig(raw) {
     "tags",
     "failOn",
     "targets",
+    "exceptions",
   ]);
 
   requireValue(
@@ -67,6 +68,7 @@ export function validateConfig(raw) {
     timeoutMs: 10000,
     tags: [...TAGS],
     failOn: [...IMPACTS],
+    exceptions: [],
     ...raw,
     baseUrl: base.origin,
   };
@@ -154,6 +156,21 @@ export function validateConfig(raw) {
         requireValue(step.value === undefined, "value is only used with fill.");
       }
     }
+  }
+
+  requireValue(Array.isArray(config.exceptions), "exceptions must be a list.");
+
+  for (const exception of config.exceptions) {
+    checkObject(exception, "Exception", ["rule", "target", "reason"]);
+    requireValue(isText(exception.rule), "Every exception needs a rule.");
+    requireValue(
+      isText(exception.reason),
+      `Exception for ${exception.rule}: a reason is required.`,
+    );
+    requireValue(
+      exception.target === undefined || ids.has(exception.target),
+      `Exception for ${exception.rule}: unknown target "${exception.target}".`,
+    );
   }
 
   return config;

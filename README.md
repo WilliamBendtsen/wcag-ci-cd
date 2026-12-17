@@ -77,6 +77,18 @@ interaction, like an error message. `warnOnly: true` means the target's
 findings are reported but never block. The original demo pages use it so they
 don't fail every pull request.
 
+`exceptions` lets a single rule through without turning off a whole
+severity. Each exception names a `rule`, optionally a `target`, and a
+`reason`. Findings it matches still appear in the report with that reason,
+but don't block:
+
+```yaml
+exceptions:
+  - rule: color-contrast
+    target: campaign
+    reason: Marketing has approved the banner colours until Q2.
+```
+
 ## Reading the result
 
 The report sorts everything into three groups:
@@ -121,3 +133,6 @@ Each scenario lives on its own branch with an open pull request against
   the check. Its moderate and minor findings don't block.
 - `warnings-demo`: a newsletter page with only moderate and minor findings.
   The check passes, but the report lists both as not blocking.
+- `exception-demo`: a campaign page with a serious contrast finding that has
+  an exception for that page. The check passes, and the report shows the
+  reason.

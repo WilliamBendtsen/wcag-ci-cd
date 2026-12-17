@@ -41,3 +41,18 @@ test("Exit 0 - A finding on a warnOnly target does not block", () => {
   assert.equal(summary.findings, 1);
   assert.equal(summary.blocking, 0);
 });
+
+test("Exit 0 - A serious finding with an exception does not block", () => {
+  const findings = [{ impact: "serious", exception: "Approved until Q2" }];
+  const summary = summarize(findings, [], [], ["serious"]);
+  assert.equal(summary.exitCode, 0);
+  assert.equal(summary.blocking, 0);
+});
+
+test("Exit 1 - A serious finding without an exception still blocks", () => {
+  const findings = [
+    { impact: "serious", exception: "Approved until Q2" },
+    { impact: "serious", exception: null },
+  ];
+  assert.equal(summarize(findings, [], [], ["serious"]).blocking, 1);
+});

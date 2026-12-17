@@ -1,8 +1,13 @@
 import { chromium } from "playwright";
 import axe from "axe-core";
 
-function normalize(rules, targetId, warnOnly) {
+function normalize(rules, targetId, warnOnly, exceptions) {
   return rules.flatMap((rule) => {
+    const exception = exceptions.find(
+      (item) =>
+        item.rule === rule.id &&
+        (item.target === undefined || item.target === targetId),
+    );
     return rule.nodes.map((node) => ({
       targetId,
       warnOnly,
@@ -13,6 +18,7 @@ function normalize(rules, targetId, warnOnly) {
       html: node.html,
       explanation: node.failureSummary ?? rule.description,
       helpUrl: rule.helpUrl,
+      exception: exception?.reason ?? null,
     }));
   });
 }
@@ -80,8 +86,8 @@ export async function scan(config) {
           });
         }, config.tags);
 
-        result.findings.push(...normalize(raw.violations, target.id, target.warnOnly === true));
-        result.incomplete.push(...normalize(raw.incomplete, target.id, target.warnOnly === true));
+        result.findings.push(...normalize(raw.violations, target.id, target.warnOnly === true, config.exceptions));
+        result.incomplete.push(...normalize(raw.incomplete, target.id, target.warnOnly === true, config.exceptions));
         record.status = "completed";
       } catch (error) {
         result.errors.push({ targetId: target.id, message: error.message });
